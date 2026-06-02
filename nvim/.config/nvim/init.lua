@@ -19,7 +19,7 @@ vim.o.splitright = true
 vim.o.splitbelow = true
 vim.o.inccommand = 'split'
 vim.o.cursorline = true
-vim.o.scrolloff = 15
+vim.o.scrolloff = 10
 vim.o.confirm = true
 vim.o.list = true
 
@@ -128,6 +128,50 @@ require('lazy').setup({
     end,
   },
 
+  {
+    "dhananjaylatkar/cscope_maps.nvim",
+    event = 'VimEnter',
+    dependencies = {
+      "nvim-telescope/telescope.nvim",
+    },
+    opts = {
+      disable_maps = false,
+      skip_input_prompt = false,
+      prefix = "<leader>c",
+      cscope = {
+        db = './cscope.out',
+        exec = 'cscope',
+        picker = 'telescope',
+      },
+    },
+  },
+
+  {
+    'nvim-tree/nvim-tree.lua',
+    dependencies = { 'nvim-tree/nvim-web-devicons' }, -- Recommended: adds file icons
+    config = function()
+      -- Recommended settings from nvim-tree documentation
+      vim.g.loaded_netrw = 1
+      vim.g.loaded_netrwPlugin = 1
+
+      require('nvim-tree').setup({
+        view = {
+          width = 30,
+          side = 'left',
+        },
+        renderer = {
+          group_empty = true,
+        },
+        filters = {
+          dotfiles = false,
+        },
+      })
+
+      -- Keymap to toggle the sidebar tree
+      vim.keymap.set('n', '\\', ':NvimTreeToggle<CR>', { silent = true, desc = 'Toggle NvimTree' })
+    end,
+  },
+
   { -- Which key popup
     'folke/which-key.nvim',
     event = 'VimEnter',
@@ -176,13 +220,6 @@ require('lazy').setup({
       statusline.setup { use_icons = true }
       statusline.section_location = function() return '%2l:%-2v' end
     end,
-  },
-
-  { -- Todo comments
-    'folke/todo-comments.nvim',
-    event = 'VimEnter',
-    dependencies = { 'nvim-lua/plenary.nvim' },
-    opts = { signs = false },
   },
 
   { 'NMAC427/guess-indent.nvim', opts = {} },
