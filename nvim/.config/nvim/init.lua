@@ -45,10 +45,14 @@ vim.keymap.set('v', 'K', ":m '<-2<CR>gv=gv")
 
 vim.keymap.set('n', '<leader>v', '<C-w>v', { desc = 'Split side by side' });
 vim.keymap.set('n', '<leader>x', '<C-w>s', { desc = 'Split up and down' });
+
 vim.keymap.set('n', '<C-h>', '<C-w><C-h>')
 vim.keymap.set('n', '<C-l>', '<C-w><C-l>')
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>')
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>')
+
+vim.keymap.set('n', '<C-,>', ':vertical resize -2<CR>')
+vim.keymap.set('n', '<C-.>', ':vertical resize +2<CR>')
 
 -- Highlight on yank
 vim.api.nvim_create_autocmd('TextYankPost', {
