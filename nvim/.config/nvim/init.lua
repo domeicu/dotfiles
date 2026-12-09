@@ -287,7 +287,7 @@ require('lazy').setup({
       })
 
       require('mason-lspconfig').setup {
-        ensure_installed = { 'lua_ls', 'pyright', 'clangd', 'texlab' },
+        ensure_installed = { 'lua_ls', 'clangd', 'texlab' },
       }
     end,
   },

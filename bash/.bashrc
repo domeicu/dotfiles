@@ -1,0 +1,19 @@
+#
+# ~/.bashrc
+#
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+
+# Git aliases
+alias gst='git status'
+alias gd='git diff'
+alias gcm='git commit -m'
+
+# Starship prompt
+eval "$(starship init bash)"
+
+export PATH="/home/doms/.local/bin:$PATH"
