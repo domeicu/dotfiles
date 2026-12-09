@@ -110,7 +110,7 @@ require('lazy').setup({
     build = ':TSUpdate',
     branch = 'main',
     config = function()
-      local parsers = { 'bash', 'c', 'lua', 'markdown', 'markdown_inline', 'vim', 'vimdoc' }
+      local parsers = { 'bash', 'c', 'lua', 'markdown', 'markdown_inline', 'mermaid', 'vim', 'vimdoc' }
       require('nvim-treesitter').install(parsers)
       local function try_attach(buf, language)
         if not vim.treesitter.language.add(language) then return end
@@ -130,24 +130,6 @@ require('lazy').setup({
         end,
       })
     end,
-  },
-
-  { -- cscope for searching large codebases
-    "dhananjaylatkar/cscope_maps.nvim",
-    event = 'VimEnter',
-    dependencies = {
-      "nvim-telescope/telescope.nvim",
-    },
-    opts = {
-      disable_maps = false,
-      skip_input_prompt = false,
-      prefix = "<leader>c",
-      cscope = {
-        db = './cscope.out',
-        exec = 'cscope',
-        picker = 'telescope',
-      },
-    },
   },
 
   { -- File tree
@@ -222,6 +204,91 @@ require('lazy').setup({
       local statusline = require 'mini.statusline'
       statusline.setup { use_icons = true }
       statusline.section_location = function() return '%2l:%-2v' end
+    end,
+  },
+
+  { -- LaTeX
+    'lervag/vimtex',
+    ft = 'tex',
+    init = function()
+      vim.api.nvim_create_autocmd('FileType', {
+        group = vim.api.nvim_create_augroup('latex-spellcheck', { clear = true }),
+        pattern = { 'tex', 'plaintex', 'bib' },
+        callback = function()
+          vim.opt_local.spell = true
+          vim.opt_local.spelllang = 'en_au'
+        end,
+      })
+    end,
+    config = function()
+      vim.g.vimtex_view_method = 'skim'
+      vim.g.vimtex_compiler_method = 'latexmk'
+      vim.g.vimtex_compiler_latexmk = {
+        aux_dir = 'build',
+        out_dir = 'build',
+      }
+    end,
+  },
+
+  { -- Autocompletion
+    'saghen/blink.cmp',
+    event = 'VimEnter',
+    version = '1.*',
+    opts = {
+      keymap = {
+        preset = 'default',
+        ['<Tab>'] = { 'select_and_accept', 'snippet_forward', 'fallback' },
+        ['<CR>'] = { 'select_and_accept', 'fallback' },
+      },
+      appearance = { nerd_font_variant = 'mono' },
+      completion = { documentation = { auto_show = false } },
+      sources = { default = { 'lsp', 'path', 'snippets', 'buffer' } },
+      fuzzy = { implementation = 'prefer_rust_with_warning' },
+    },
+  },
+
+  { -- LSP
+    'neovim/nvim-lspconfig',
+    dependencies = {
+      { 'mason-org/mason.nvim', opts = {} },
+      'mason-org/mason-lspconfig.nvim',
+      'saghen/blink.cmp',
+    },
+    config = function()
+      vim.api.nvim_create_autocmd('LspAttach', {
+        group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
+        callback = function(event)
+          local map = function(keys, func, desc)
+            vim.keymap.set('n', keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
+          end
+
+          local builtin = require 'telescope.builtin'
+          map('gd', builtin.lsp_definitions, 'Goto Definition')
+          map('gr', builtin.lsp_references, 'Goto References')
+          map('gI', builtin.lsp_implementations, 'Goto Implementation')
+          map('<leader>D', builtin.lsp_type_definitions, 'Type Definition')
+          map('<leader>ds', builtin.lsp_document_symbols, 'Document Symbols')
+          map('<leader>rn', vim.lsp.buf.rename, 'Rename')
+          map('<leader>ca', vim.lsp.buf.code_action, 'Code Action')
+          map('gD', vim.lsp.buf.declaration, 'Goto Declaration')
+        end,
+      })
+
+      vim.lsp.config('*', {
+        capabilities = require('blink.cmp').get_lsp_capabilities(),
+      })
+
+      vim.lsp.config('lua_ls', {
+        settings = {
+          Lua = {
+            diagnostics = { globals = { 'vim' } },
+          },
+        },
+      })
+
+      require('mason-lspconfig').setup {
+        ensure_installed = { 'lua_ls', 'pyright', 'clangd', 'texlab' },
+      }
     end,
   },
 
