@@ -1,4 +1,4 @@
--- Dom's Config!
+-- Dom's Config
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 vim.g.have_nerd_font = true
@@ -6,7 +6,6 @@ vim.g.have_nerd_font = true
 -- Options
 vim.o.number = true
 vim.o.relativenumber = true
-vim.o.mouse = 'a'
 vim.o.showmode = false
 vim.o.breakindent = true
 vim.o.undofile = true
@@ -17,7 +16,6 @@ vim.o.updatetime = 50
 vim.o.timeoutlen = 300
 vim.o.splitright = true
 vim.o.splitbelow = true
-vim.o.inccommand = 'split'
 vim.o.cursorline = true
 vim.o.scrolloff = 10
 vim.o.confirm = true
@@ -138,21 +136,7 @@ require('lazy').setup({
     config = function()
       vim.g.loaded_netrw = 1
       vim.g.loaded_netrwPlugin = 1
-
-      require('nvim-tree').setup({
-        view = {
-          width = 30,
-          side = 'left',
-        },
-        renderer = {
-          group_empty = true,
-        },
-        filters = {
-          dotfiles = false,
-        },
-      })
-
-      -- Keymap to toggle the sidebar tree
+      require('nvim-tree').setup({ })
       vim.keymap.set('n', '\\', ':NvimTreeToggle<CR>', { silent = true, desc = 'Toggle NvimTree' })
     end,
   },

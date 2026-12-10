@@ -13,6 +13,7 @@ PACKAGES=(
     hypridle
     hyprlock
     waybar
+    wl-clipboard
 
     kitty
     starship
