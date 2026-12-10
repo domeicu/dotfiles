@@ -211,6 +211,12 @@ require('lazy').setup({
     'lervag/vimtex',
     ft = 'tex',
     init = function()
+      vim.g.vimtex_view_method = 'zathura_simple'
+      vim.g.vimtex_compiler_method = 'latexmk'
+      vim.g.vimtex_compiler_latexmk = {
+        aux_dir = 'build',
+        out_dir = 'build',
+      }
       vim.api.nvim_create_autocmd('FileType', {
         group = vim.api.nvim_create_augroup('latex-spellcheck', { clear = true }),
         pattern = { 'tex', 'plaintex', 'bib' },
@@ -219,14 +225,6 @@ require('lazy').setup({
           vim.opt_local.spelllang = 'en_au'
         end,
       })
-    end,
-    config = function()
-      vim.g.vimtex_view_method = 'skim'
-      vim.g.vimtex_compiler_method = 'latexmk'
-      vim.g.vimtex_compiler_latexmk = {
-        aux_dir = 'build',
-        out_dir = 'build',
-      }
     end,
   },
 

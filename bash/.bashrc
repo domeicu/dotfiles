@@ -16,4 +16,5 @@ alias gcm='git commit -m'
 # Starship prompt
 eval "$(starship init bash)"
 
-export PATH="/home/doms/.local/bin:$PATH"
+export PATH="/home/domeicu/.local/bin:$PATH"
+fastfetch

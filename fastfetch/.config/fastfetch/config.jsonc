@@ -1,8 +1,10 @@
 {
   "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
   "logo": {
+    "type": "file",
+    "source": "~/.config/fastfetch/epsilon.txt",
     "color": {
-      "2": "green"
+      "1": "green"
     }
   },
   "display": {

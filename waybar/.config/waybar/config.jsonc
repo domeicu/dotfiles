@@ -8,27 +8,33 @@
   "spacing": 8,
 
   "modules-left": [
-    "hyprland/workspaces"
+    "network",
+    "battery"
   ],
   "modules-center": [
-    "clock"
+    "clock#date",
+    "hyprland/workspaces",
+    "clock#time"
   ],
   "modules-right": [
     "pulseaudio",
-    "network",
-    "battery",
     "tray"
   ],
 
   "hyprland/workspaces": {
-    "format": "{id}",
+    "format": "",
     "on-click": "activate",
     "on-scroll-up": "hyprctl dispatch workspace e+1",
     "on-scroll-down": "hyprctl dispatch workspace e-1"
   },
 
-  "clock": {
-    "format": "{:%a %d %b  %H:%M}",
+  "clock#date": {
+    "format": "{:%d.%m}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+
+  "clock#time": {
+    "format": "{:%H:%M}",
     "tooltip-format": "<tt>{calendar}</tt>"
   },
 

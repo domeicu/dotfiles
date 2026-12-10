@@ -36,8 +36,9 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal    = "kitty"
+local browser     = "firefox"
 local fileManager = "dolphin"
-local menu = "rofi -show drun"
+local menu        = "rofi -show drun"
 
 
 -------------------
@@ -49,8 +50,12 @@ local menu = "rofi -show drun"
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:
 --
+local cursorTheme = "Bibata-Original-Ice"
+local cursorSize  = "16"
+
 hl.on("hyprland.start", function ()
   hl.exec_cmd("waybar & hyprpaper")
+  hl.exec_cmd("hyprctl setcursor " .. cursorTheme .. " " .. cursorSize)
 end)
 
 
@@ -60,8 +65,17 @@ end)
 
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
 
-hl.env("XCURSOR_SIZE", "10")
-hl.env("HYPRCURSOR_SIZE", "10")
+hl.env("XCURSOR_THEME", cursorTheme)
+hl.env("XCURSOR_SIZE", cursorSize)
+hl.env("HYPRCURSOR_THEME", cursorTheme)
+hl.env("HYPRCURSOR_SIZE", cursorSize)
+
+hl.config({
+    cursor = {
+        enable_hyprcursor    = true,
+        sync_gsettings_theme = true,
+    },
+})
 
 
 -----------------------
@@ -274,6 +288,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
@@ -288,6 +303,12 @@ hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
+
+-- Move focus with mainMod + arrow keys
+hl.bind(mainMod .. " + H",  hl.dsp.focus({ direction = "left" }))
+hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + K",    hl.dsp.focus({ direction = "up" }))
+hl.bind(mainMod .. " + J",  hl.dsp.focus({ direction = "down" }))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
