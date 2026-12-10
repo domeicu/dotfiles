@@ -3,9 +3,6 @@
   "logo": {
     "type": "file",
     "source": "~/.config/fastfetch/epsilon.txt",
-    "color": {
-      "1": "green"
-    }
   },
   "display": {
     "color": {
@@ -16,14 +13,23 @@
     "title",
     "separator",
     "os",
-    "host",
     "kernel",
-    "uptime",
+    "packages",
+    "shell",
+    "de",
+    "wm",
+    "terminal",
+    "break",
+
+    "host",
     "cpu",
     "gpu",
     "memory",
     "disk",
+    "display",
     "break",
-    "colors"
+
+    "uptime",
+    "localip",
   ]
 }
