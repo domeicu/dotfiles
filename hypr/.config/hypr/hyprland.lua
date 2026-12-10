@@ -54,7 +54,7 @@ local cursorTheme = "Bibata-Original-Ice"
 local cursorSize  = "16"
 
 hl.on("hyprland.start", function ()
-  hl.exec_cmd("waybar & hyprpaper")
+  hl.exec_cmd("waybar & hyprpaper & hypridle")
   hl.exec_cmd("hyprctl setcursor " .. cursorTheme .. " " .. cursorSize)
 end)
 
@@ -292,6 +292,7 @@ hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
