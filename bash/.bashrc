@@ -12,6 +12,7 @@ alias grep='grep --color=auto'
 alias gst='git status'
 alias gd='git diff'
 alias gcm='git commit -m'
+alias gco='git checkout'
 
 # Starship prompt
 eval "$(starship init bash)"
