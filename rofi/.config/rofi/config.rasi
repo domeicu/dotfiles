@@ -1,6 +1,6 @@
 configuration {
     modes: "run,drun,window";
-    font: "Meslo 11";
+    font: "Meslo 10";
     terminal: "kitty";
     show-icons: false;
     display-run: "";
@@ -38,7 +38,7 @@ configuration {
 
 window {
     location:         center;
-    width:            480px;
+    width:            300px;
     background-color: @bg;
     border:           1px solid;
     border-color:     @border-col;
@@ -54,7 +54,7 @@ mainbox {
 inputbar {
     background-color: @bg-input;
     border-radius:    6px;
-    padding:          10px 12px;
+    padding:          6 12px;
     spacing:          10px;
     children:         [ prompt, entry ];
 }
@@ -65,7 +65,7 @@ prompt {
 }
 
 entry {
-    placeholder:       "Run...";
+    placeholder:       "";
     placeholder-color: @fg-dim;
     text-color:        @fg;
     cursor:            text;
@@ -75,7 +75,7 @@ entry {
 message {
     background-color: @bg-input;
     border-radius:    6px;
-    padding:          8px 12px;
+    padding:          6px 12px;
 }
 
 textbox {
@@ -84,7 +84,7 @@ textbox {
 
 listview {
     columns:      1;
-    lines:        3;
+    lines:        5;
     fixed-height: false;
     dynamic:      true;
     cycle:        true;
@@ -93,7 +93,7 @@ listview {
 }
 
 element {
-    padding:          8px 12px;
+    padding:          6px 12px;
     spacing:          10px;
     border-radius:    6px;
     background-color: transparent;
@@ -120,7 +120,6 @@ element alternate.urgent {
 }
 
 element selected.normal {
-    background-color: @bg-selected;
     text-color:       #ffffff;
 }
 

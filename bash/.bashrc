@@ -17,4 +17,5 @@ alias gcm='git commit -m'
 eval "$(starship init bash)"
 
 export PATH="/home/domeicu/.local/bin:$PATH"
+export MANPAGER="nvim +Man!"
 fastfetch
