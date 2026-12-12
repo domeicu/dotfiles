@@ -1,0 +1,93 @@
+# Main background, empty for terminal transparency
+theme[main_bg]=""
+
+# Main text color
+theme[main_fg]="#CCC8C2"
+
+# Title color for boxes
+theme[title]="#F1FFD9"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#F1FFD9"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#4B4B48"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="#F1FFD9"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#6B6B68"
+
+# Color of text appearing on top of graphs
+theme[graph_text]="#6B6B68"
+
+# Background color of the percentage meters
+theme[meter_bg]="#2B2B29"
+
+# Misc colors for processes box
+theme[proc_misc]="#C0CFA7"
+
+# Box outline colors
+theme[cpu_box]="#6B6B68"
+theme[mem_box]="#6B6B68"
+theme[net_box]="#6B6B68"
+theme[proc_box]="#6B6B68"
+
+# Box divider line and small boxes line color
+theme[div_line]="#4B4B48"
+
+# Temperature graph colors
+theme[temp_start]="#C0CFA7"
+theme[temp_mid]="#F1FFD9"
+theme[temp_end]="#FF5370"
+
+# CPU graph colors
+theme[cpu_start]="#6B6B68"
+theme[cpu_mid]="#C0CFA7"
+theme[cpu_end]="#F1FFD9"
+
+# Mem/Disk free meter
+theme[free_start]="#6B6B68"
+theme[free_mid]="#C0CFA7"
+theme[free_end]="#F1FFD9"
+
+# Mem/Disk cached meter
+theme[cached_start]="#4B4B48"
+theme[cached_mid]="#6B6B68"
+theme[cached_end]="#C0CFA7"
+
+# Mem/Disk available meter
+theme[available_start]="#6B6B68"
+theme[available_mid]="#C0CFA7"
+theme[available_end]="#F1FFD9"
+
+# Mem/Disk used meter
+theme[used_start]="#C0CFA7"
+theme[used_mid]="#D96B78"
+theme[used_end]="#FF5370"
+
+# Download graph colors
+theme[download_start]="#6B6B68"
+theme[download_mid]="#C0CFA7"
+theme[download_end]="#F1FFD9"
+
+# Upload graph colors
+theme[upload_start]="#4B4B48"
+theme[upload_mid]="#C0CFA7"
+theme[upload_end]="#D96B78"
+
+# Process box color gradient for threads, mem and cpu usage
+theme[process_start]="#6B6B68"
+theme[process_mid]="#C0CFA7"
+theme[process_end]="#F1FFD9"
+
+# Process box banner colors
+theme[proc_pause_bg]="#D96B78"
+theme[proc_follow_bg]="#C0CFA7"
+theme[proc_banner_bg]="#F1FFD9"
+theme[proc_banner_fg]="#0E0E0D"
+
+# Process following attributes
+theme[followed_bg]="#4B4B48"
+theme[followed_fg]="#F1FFD9"
