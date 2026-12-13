@@ -16,7 +16,6 @@
   ],
   "modules-right": [
     "pulseaudio",
-    "tray"
   ],
 
   "hyprland/workspaces": {
@@ -56,9 +55,4 @@
     "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
     "tooltip-format-disconnected": "Disconnected"
   },
-
-  "tray": {
-    "icon-size": 12,
-    "spacing": 8
-  }
 }

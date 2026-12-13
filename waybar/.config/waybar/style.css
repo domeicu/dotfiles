@@ -1,7 +1,6 @@
 * {
   font-family: "MesloLGS Nerd Font", sans-serif;
   font-size: 10.5;
-  font-weight: 500;
   color: #eef1f7;
   border: none;
   border-radius: 0;
@@ -29,7 +28,7 @@ window#waybar > box {
   border-radius: 999px;
   box-shadow: none;
   background: rgba(238, 241, 247, 0.35);
-  transition: all 0.18s ease;
+  transition: background 0.18s ease;
 }
 
 #workspaces button label {
