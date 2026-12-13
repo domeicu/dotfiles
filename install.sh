@@ -9,15 +9,18 @@ PACKAGES=(
     stow
 
     hyprland
-    hyprpaper
     hypridle
     hyprlock
+    hyprpaper
+    hyprshot
+    rofi
     waybar
     wl-clipboard
 
     kitty
     starship
     fastfetch
+    btop
 
     zathura
     zathura-pdf-mupdf

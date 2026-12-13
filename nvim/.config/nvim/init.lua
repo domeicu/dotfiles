@@ -55,7 +55,7 @@ vim.keymap.set('n', '<C-.>', ':vertical resize +2<CR>')
 -- Highlight on yank
 vim.api.nvim_create_autocmd('TextYankPost', {
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-  callback = function() vim.hl.on_yank() end,
+  callback = function() vim.hl.hl_op() end,
 })
 
 -- Install lazy.nvim

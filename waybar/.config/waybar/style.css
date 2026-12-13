@@ -1,6 +1,6 @@
 * {
-  font-family: "Meslo", sans-serif;
-  font-size: 9;
+  font-family: "MesloLGS Nerd Font", sans-serif;
+  font-size: 10.5;
   font-weight: 500;
   color: #eef1f7;
   border: none;
@@ -22,7 +22,7 @@ window#waybar > box {
 #workspaces button {
   padding: 0;
   margin: 8px 3px;
-  min-width: 6px;
+  min-width: 14px;
   min-height: 6px;
   font-size: 1px;
   color: transparent;
@@ -46,7 +46,7 @@ window#waybar > box {
 }
 
 #workspaces button.active {
-  min-width: 16px;
+  min-width: 30px;
   background: #ffffff;
 }
 
@@ -69,19 +69,6 @@ window#waybar > box {
 #pulseaudio.muted,
 #network.disconnected {
   color: rgba(238, 241, 247, 0.42);
-}
-
-#battery.charging,
-#battery.plugged {
-  color: #a6e3a1;
-}
-
-#battery.warning:not(.charging) {
-  color: #f9e2af;
-}
-
-#battery.critical:not(.charging) {
-  color: #f38ba8;
 }
 
 tooltip {
